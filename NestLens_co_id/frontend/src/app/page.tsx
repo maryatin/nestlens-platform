@@ -14,14 +14,16 @@ import {
   Factory,
   Cpu,
   Languages,
-  TrendingDown,
-  Award,
+  Code2,
+  MapPin,
+  Mail,
+  Phone,
 } from "lucide-react";
 import { GenerativeUiCanvas } from "@/components/GenerativeUiCanvas";
 
-export default function NestLensExecutiveHome() {
+export default function NestLensClassicHome() {
   const [lang, setLang] = useState<"en" | "id">("en");
-  const [activeTab, setActiveTab] = useState<"mfg" | "gen">("mfg");
+  const [activeTab, setActiveTab] = useState<"web" | "ai">("web");
   const [submitted, setSubmitted] = useState(false);
 
   const isId = lang === "id";
@@ -49,36 +51,114 @@ export default function NestLensExecutiveHome() {
     setSubmitted(true);
     e.currentTarget.reset();
   }
-  return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#" className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 font-mono text-base font-extrabold tracking-tight text-emerald-400 shadow-sm">
-              NL
-            </div>
-            <div>
-              <div className="text-lg font-extrabold tracking-tight text-slate-900">
-                Nest<span className="text-emerald-600">Lens</span>
-              </div>
-              <div className="text-[10px] font-bold tracking-[0.14em] text-slate-500 uppercase">
-                PT NestLens Digital Inteligensi
-              </div>
-            </div>
-          </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
-            <a href="#workflow" className="hover:text-slate-900 transition">
+  return (
+    <div className="min-h-screen bg-white text-[#071824] font-sans">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+          <a href="#" className="flex items-center py-0.5" aria-label="NESTLENS Digital Inteligensi">
+            <svg
+              viewBox="0 0 320 120"
+              className="h-12 w-auto text-[#071824]"
+              fill="none"
+              xmlns="http://w3.org"
+            >
+              <path
+                d="M148 34 V14 H284 Q306 14 306 36 V92 Q306 108 290 108 H18 V62"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="square"
+              />
+              <path
+                d="M156 22 H282 Q297 22 297 37 V88 Q297 100 285 100 H34"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="square"
+              />
+              <text
+                x="14"
+                y="62"
+                fill="currentColor"
+                fontFamily="sans-serif"
+                fontSize="36"
+                fontWeight="500"
+                letterSpacing="3"
+              >
+                NESTLENS
+              </text>
+              <text
+                x="52"
+                y="87"
+                fill="currentColor"
+                fontFamily="sans-serif"
+                fontSize="14"
+                fontWeight="600"
+                letterSpacing="2.2"
+              >
+                DIGITAL INTELIGENSI
+              </text>
+            </svg>
+          </a>
+          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-700 lg:flex">
+            <a href="#" className="border-b-2 border-[#071824] pb-1 font-semibold text-[#071824]">
+              {isId ? "Beranda" : "Home"}
+            </a>
+
+            <div className="group relative py-2">
+              <a href="#services" className="inline-flex items-center gap-1 hover:text-[#071824] transition">
+                {isId ? "Solusi" : "Solutions"} <span className="text-[10px]">▾</span>
+              </a>
+              <div className="invisible absolute left-0 top-full w-64 border border-slate-200 bg-white p-2 shadow-xl opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <a href="#services" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "Pengembangan Web Full-Stack" : "Full-Stack Web Development"}
+                </a>
+                <a href="#services" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "Solusi AI & Agen Cerdas" : "Applied AI & Intelligent Agents"}
+                </a>
+                <a href="#services" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "General IT & Infrastruktur Cloud" : "General IT & Cloud Systems"}
+                </a>
+              </div>
+            </div>
+
+            <div className="group relative py-2">
+              <a href="#generative-ai" className="inline-flex items-center gap-1 hover:text-[#071824] transition">
+                {isId ? "Produk & AI" : "Products"} <span className="text-[10px]">▾</span>
+              </a>
+              <div className="invisible absolute left-0 top-full w-64 border border-slate-200 bg-white p-2 shadow-xl opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <a href="#generative-ai" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "Simulasi ROI & Arsitektur AI" : "Generative AI ROI Simulator"}
+                </a>
+                <a href="#services" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "Platform SaaS Kustom" : "Custom Enterprise SaaS"}
+                </a>
+              </div>
+            </div>
+
+            <div className="group relative py-2">
+              <a href="#solutions" className="inline-flex items-center gap-1 hover:text-[#071824] transition">
+                {isId ? "Industri" : "Industries"} <span className="text-[10px]">▾</span>
+              </a>
+              <div className="invisible absolute left-0 top-full w-64 border border-slate-200 bg-white p-2 shadow-xl opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <a href="#solutions" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "Manufaktur, HSE & ESG" : "Manufacturing, HSE & ESG"}
+                </a>
+                <a href="#solutions" className="block px-3.5 py-2.5 text-xs font-semibold text-[#071824] hover:bg-slate-50">
+                  {isId ? "Korporasi & B2B Umum" : "General Enterprise & B2B"}
+                </a>
+              </div>
+            </div>
+
+            <a href="#workflow" className="hover:text-[#071824] transition">
               {isId ? "Metodologi" : "Methodology"}
             </a>
-            <a href="#generative-ai" className="hover:text-slate-900 transition">
-              {isId ? "Simulasi AI" : "AI Simulator"}
+
+            <a href="#about" className="hover:text-[#071824] transition">
+              {isId ? "Tentang Kami" : "About"}
             </a>
-            <a href="#solutions" className="hover:text-slate-900 transition">
-              {isId ? "Sektor Industri" : "Sectors"}
-            </a>
-            <a href="#services" className="hover:text-slate-900 transition">
-              {isId ? "Layanan Utama" : "Capabilities"}
+
+            <a href="#consult" className="hover:text-[#071824] transition">
+              {isId ? "Kontak" : "Contact"}
             </a>
           </nav>
 
@@ -87,418 +167,406 @@ export default function NestLensExecutiveHome() {
               type="button"
               onClick={() => setLang(isId ? "en" : "id")}
               aria-label="Switch Language"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 transition"
+              className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
             >
-              <Languages className="h-3.5 w-3.5 text-emerald-600" />
-              <span className={!isId ? "text-emerald-600" : "text-slate-400"}>EN</span>
+              <Languages className="h-3.5 w-3.5 text-[#071824]" />
+              <span className={!isId ? "font-bold text-[#071824]" : "text-slate-400"}>EN</span>
               <span className="text-slate-300">/</span>
-              <span className={isId ? "text-emerald-600" : "text-slate-400"}>ID</span>
+              <span className={isId ? "font-bold text-[#071824]" : "text-slate-400"}>ID</span>
             </button>
 
             <a
               href="#consult"
-              className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition shadow-sm"
+              className="bg-[#071824] px-5 py-2.5 text-xs font-semibold tracking-wide text-white hover:bg-[#0e293d] transition"
             >
-              {isId ? "Konsultasi" : "Book Consultation"}
+              {isId ? "Jadwalkan Sesi" : "Book a Session"}
             </a>
           </div>
         </div>
       </header>
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100/70 pt-16 pb-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
+      <section className="relative overflow-hidden bg-[#071824] text-white pt-20 pb-24">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-25"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 78% 45%, #1e4968 0%, transparent 55%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            className="max-w-3xl"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold tracking-wide text-emerald-800">
-              <Award className="h-3.5 w-3.5 text-emerald-600" />
+            <div className="text-[11px] font-semibold tracking-[0.22em] text-slate-300 uppercase">
               {isId
-                ? "DIAGNOSA - KONSULTASI STRATEGIS - REALISASI PROYEK AI"
-                : "DIAGNOSE - STRATEGIC CONSULTATION - FULL REALIZATION"}
+                ? "NESTLENS - PENGEMBANGAN WEB, AI & SOLUSI IT PERUSAHAAN"
+                : "NESTLENS - WEB ENGINEERING, APPLIED AI & ENTERPRISE IT"}
             </div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
-              {isId
-                ? "Solusi AI, Web Modern & SaaS untuk Efisiensi Biaya Operasional"
-                : "Enterprise AI, Web & SaaS Systems Engineered to Cut Operational Costs"}
+            <h1 className="mt-5 font-serif text-4xl font-normal tracking-tight text-white sm:text-6xl sm:leading-[1.12]">
+              {isId ? (
+                <>
+                  Solusi Web &amp; AI untuk{" "}
+                  <span className="italic">dunia nyata.</span>
+                </>
+              ) : (
+                <>
+                  Web &amp; AI engineering for the{" "}
+                  <span className="italic">real world.</span>
+                </>
+              )}
             </h1>
 
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
               {isId
-                ? "PT NestLens Digital Inteligensi mendampingi pabrik manufaktur dan perusahaan dalam mengidentifikasi pemborosan Produksi, HSE, Energi, dan IT—merancang solusi terukur hingga realisasi sistem siap pakai."
-                : "PT NestLens Digital Inteligensi partners with Manufacturing plants and General Enterprises to diagnose Production, HSE, Energy, and IT bottlenecks—delivering measurable ROI from blueprint to full deployment."}
+                ? "PT NestLens Digital Inteligensi merancang dan membangun platform web modern, sistem kecerdasan buatan (AI), produk SaaS, serta solusi efisiensi operasional dari strategi hingga realisasi penuh."
+                : "PT NestLens Digital Inteligensi architects and delivers modern web platforms, applied AI systems, custom SaaS products, and enterprise IT solutions that move organizations from strategy to measurable business impact."}
             </p>
+
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#consult"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 transition"
+                className="inline-flex items-center gap-2.5 bg-white px-6 py-3.5 text-xs font-bold tracking-wide text-[#071824] hover:bg-slate-100 transition"
               >
-                {isId ? "Jadwalkan Konsultasi Gratis" : "Schedule Executive Consultation"}
+                {isId ? "Jadwalkan Sesi Strategi" : "Book a Strategy Session"}
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#generative-ai"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 transition shadow-sm"
+                href="#services"
+                className="inline-flex items-center gap-2.5 border border-slate-500/70 bg-transparent px-6 py-3.5 text-xs font-semibold tracking-wide text-white hover:border-white hover:bg-white/5 transition"
               >
-                <Cpu className="h-4 w-4 text-emerald-600" />
-                {isId ? "Coba Simulasi ROI AI" : "Test Live AI ROI Simulator"}
+                {isId ? "Jelajahi Kapabilitas Kami" : "Explore Our Capabilities"}
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-
-            <div className="mt-10 grid grid-cols-3 gap-6 border-t border-slate-200 pt-7">
-              <div>
-                <div className="text-2xl font-extrabold text-slate-900">15% - 35%</div>
-                <div className="mt-1 text-xs font-medium text-slate-500">
-                  {isId ? "Target Efisiensi Biaya" : "Target Cost Reduction"}
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold text-slate-900">24+ Yrs</div>
-                <div className="mt-1 text-xs font-medium text-slate-500">
-                  {isId ? "Kepemimpinan Industri & IT" : "Industrial & IT Leadership"}
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold text-slate-900">End-to-End</div>
-                <div className="mt-1 text-xs font-medium text-slate-500">
-                  {isId ? "Konsultasi hingga Realisasi" : "Audit to Live Deployment"}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-5"
-          >
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-                    {isId ? "Pratinjau Dampak Terukur" : "Executive Telemetry Preview"}
-                  </div>
-                  <div className="text-base font-bold text-slate-900">
-                    {isId ? "Realisasi Proyek NestLens" : "NestLens Realization Benchmarks"}
-                  </div>
-                </div>
-                <div className="flex rounded-lg bg-slate-100 p-1 text-xs font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("mfg")}
-                    className={`rounded-md px-2.5 py-1 transition ${
-                      activeTab === "mfg"
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    {isId ? "Pabrik" : "Plant"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("gen")}
-                    className={`rounded-md px-2.5 py-1 transition ${
-                      activeTab === "gen"
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    {isId ? "Korporasi" : "Enterprise"}
-                  </button>
-                </div>
-              </div>
-
-              {activeTab === "mfg" ? (
-                <div className="mt-5 space-y-4">
-                  <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-                      <span>{isId ? "Efisiensi OEE Lini Produksi" : "Production Line OEE Gain"}</span>
-                      <span className="text-emerald-600">+18.4%</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full rounded-full bg-slate-200">
-                      <div className="h-2 w-[84%] rounded-full bg-emerald-600" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-                      <span>{isId ? "Penghematan Energi & Utilitas" : "Energy & Utility Cost Cut"}</span>
-                      <span className="text-emerald-600">-24.0%</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full rounded-full bg-slate-200">
-                      <div className="h-2 w-[76%] rounded-full bg-slate-900" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-                      <span>{isId ? "Kepatuhan HSE & Audit Otomatis" : "HSE & Audit Compliance"}</span>
-                      <span className="text-emerald-600">99.8%</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full rounded-full bg-slate-200">
-                      <div className="h-2 w-[98%] rounded-full bg-emerald-500" />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3.5">
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-                      <TrendingDown className="h-4 w-4 text-emerald-600" />
-                      {isId ? "Estimasi Penghematan Tahunan" : "Projected Annual Savings"}
-                    </div>
-                    <div className="font-mono text-sm font-extrabold text-emerald-700">
-                      Rp 1,4M - 3,8M / thn
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-5 space-y-4">
-                  <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-                      <span>{isId ? "Otomasi Alur Kerja & Dokumen" : "Workflow & SOP Automation"}</span>
-                      <span className="text-emerald-600">-65% Waktu</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full rounded-full bg-slate-200">
-                      <div className="h-2 w-[88%] rounded-full bg-emerald-600" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-                      <span>{isId ? "Integrasi Portal Web & BI" : "Web Portal & BI Consolidation"}</span>
-                      <span className="text-emerald-600">Real-Time</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full rounded-full bg-slate-200">
-                      <div className="h-2 w-[92%] rounded-full bg-slate-900" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-                      <span>{isId ? "Akurasi Pelaporan ESG & Keuangan" : "ESG & Executive Reporting"}</span>
-                      <span className="text-emerald-600">100% Terstruktur</span>
-                    </div>
-                    <div className="mt-2 h-2 w-full rounded-full bg-slate-200">
-                      <div className="h-2 w-[95%] rounded-full bg-emerald-500" />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3.5">
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-                      <TrendingDown className="h-4 w-4 text-emerald-600" />
-                      {isId ? "Target Periode Balik Modal" : "Target ROI Payback"}
-                    </div>
-                    <div className="font-mono text-sm font-extrabold text-emerald-700">
-                      4 - 7 Bulan
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
           </motion.div>
         </div>
       </section>
-      <section id="workflow" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="max-w-2xl">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-            {isId ? "Metodologi Kerja" : "How We Deliver"}
+      <section id="services" className="border-b border-slate-200 bg-white py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="max-w-2xl">
+            <div className="text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
+              {isId ? "KAPABILITAS UTAMA" : "CORE CAPABILITIES"}
+            </div>
+            <h2 className="mt-3 font-serif text-3xl font-normal text-[#071824] sm:text-4xl">
+              {isId
+                ? "Pengembangan Web Modern, Sistem AI & Solusi IT"
+                : "Web Development, Applied AI & Enterprise Solutions"}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              {isId
+                ? "Fokus utama kami adalah rekayasa web modern dan pengembangan kecerdasan buatan yang terintegrasi dengan operasional bisnis Anda."
+                : "Our primary focus is modern full-stack web engineering and applied artificial intelligence built for production reliability."}
+            </p>
           </div>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
-            {isId
-              ? "Dari Identifikasi Masalah Hingga Realisasi Penuh"
-              : "From Operational Problem to Full Project Realization"}
-          </h2>
-        </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              step: "01",
-              title: isId ? "Diagnosa & Audit Bottleneck" : "Diagnose & Bottleneck Audit",
-              desc: isId
-                ? "Pemetaan mendalam terhadap pemborosan lini produksi, risiko keselamatan HSE, konsumsi energi, dan alur IT yang lambat."
-                : "Deep on-site or remote diagnostic of production downtime, HSE compliance gaps, energy waste, and fragmented IT systems.",
-            },
-            {
-              step: "02",
-              title: isId ? "Konsultasi & Arsitektur ROI" : "Consultation & ROI Blueprint",
-              desc: isId
-                ? "Penyusunan studi kelayakan, proyeksi penghematan biaya Rupiah, dan arsitektur sistem AI/Web yang paling efisien."
-                : "Executive feasibility roadmap defining exact Rupiah cost-saving targets, system architecture, and phased milestones.",
-            },
-            {
-              step: "03",
-              title: isId ? "Realisasi & Implementasi Sistem" : "Full Project Realization",
-              desc: isId
-                ? "Pengembangan penuh platform Web, AI, atau SaaS kustom hingga pelatihan tim dan serah terima produksi."
-                : "End-to-end engineering of custom Web platforms, AI models, and SaaS applications through production handover.",
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm hover:shadow-md transition"
-            >
-              <span className="inline-block rounded-lg bg-slate-900 px-3 py-1 font-mono text-xs font-bold text-emerald-400">
-                STEP {item.step}
-              </span>
-              <h3 className="mt-4 text-xl font-bold text-slate-900">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-            </div>
-          ))}
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                icon: Code2,
+                tag: "PRIMARY FOCUS",
+                title: isId ? "Pengembangan Web Full-Stack" : "Full-Stack Web Development",
+                desc: isId
+                  ? "Website korporat berkecepatan tinggi, portal klien B2B, aplikasi web Next.js/React modern, dan integrasi API cloud."
+                  : "High-speed corporate websites, B2B client portals, modern Next.js/React web applications, and cloud API integrations.",
+              },
+              {
+                icon: Cpu,
+                tag: "PRIMARY FOCUS",
+                title: isId ? "Pengembangan AI & Agen Cerdas" : "Applied AI & Intelligent Agents",
+                desc: isId
+                  ? "Asisten AI berbasis dokumen internal (RAG), antarmuka Generative UI, otomasi alur kerja, dan computer vision."
+                  : "Private RAG document assistants, Generative UI interfaces, autonomous workflow automation, and computer vision.",
+              },
+              {
+                icon: Layers,
+                tag: "PRODUCT ENGINEERING",
+                title: isId ? "Pengembangan Produk SaaS" : "Custom SaaS Engineering",
+                desc: isId
+                  ? "Arsitektur aplikasi cloud multi-tenant dari konsep MVP hingga platform komersial siap skala besar."
+                  : "Multi-tenant cloud software architecture engineered from initial MVP to scalable commercial platforms.",
+              },
+              {
+                icon: Globe,
+                tag: "ENTERPRISE IT",
+                title: isId ? "General IT & Infrastruktur Cloud" : "General IT & Cloud Systems",
+                desc: isId
+                  ? "Modernisasi sistem legacy/ERP, integrasi database, tata kelola IT, dan keandalan infrastruktur digital."
+                  : "Legacy ERP modernization, database integration, IT governance, and resilient cloud infrastructure.",
+              },
+              {
+                icon: BarChart3,
+                tag: "DATA & ANALYTICS",
+                title: isId ? "Data Engineering & Dashboard BI" : "Data Pipelines & BI Analytics",
+                desc: isId
+                  ? "Otomasi pelaporan eksekutif real-time dan analitik operasional berbasis Python dan SQL."
+                  : "Real-time executive reporting dashboards and automated operational analytics powered by Python and SQL.",
+              },
+              {
+                icon: ShieldCheck,
+                tag: "ADVISORY",
+                title: isId ? "Konsultasi Efisiensi Biaya & ROI" : "IT & Cost-Saving Consultation",
+                desc: isId
+                  ? "Audit proses bisnis, studi kelayakan AI/Web, dan roadmap penghematan biaya operasional yang terukur."
+                  : "Operational diagnostics, AI/Web feasibility studies, and measurable cost-saving realization roadmaps.",
+              },
+            ].map((srv) => (
+              <div
+                key={srv.title}
+                className="flex flex-col justify-between border border-slate-200 bg-white p-7 hover:border-[#071824] transition"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <srv.icon className="h-6 w-6 text-[#071824]" />
+                    <span className="text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase">
+                      {srv.tag}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-bold text-[#071824]">{srv.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{srv.desc}</p>
+                </div>
+                <a
+                  href="#consult"
+                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#071824] hover:underline"
+                >
+                  {isId ? "Diskusikan Layanan Ini" : "Discuss This Capability"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-
-      <section id="generative-ai" className="border-y border-slate-200 bg-slate-900 py-20 text-white">
+      <section id="generative-ai" className="bg-[#071824] py-20 text-white">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-10 max-w-2xl">
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-              {isId ? "Simulasi Interaktif AI" : "Interactive AI Architecture Engine"}
+            <div className="text-[11px] font-bold tracking-[0.2em] text-slate-400 uppercase">
+              {isId ? "SIMULASI ARSITEKTUR AI" : "INTERACTIVE AI ENGINE"}
             </div>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white">
+            <h2 className="mt-3 font-serif text-3xl font-normal text-white sm:text-4xl">
               {isId
-                ? "Uji Proyeksi Penghematan & Roadmap Proyek Anda"
-                : "Generate an Instant Cost-Saving & Realization Blueprint"}
+                ? "Uji Proyeksi Penghematan & Blueprint Proyek Anda"
+                : "Generate an Instant Web, AI & ROI Blueprint"}
             </h2>
-            <p className="mt-3 text-sm text-slate-400">
+            <p className="mt-3 text-sm text-slate-300">
               {isId
-                ? "Masukkan tantangan operasional perusahaan Anda di bawah ini untuk melihat estimasi dampak dan tahapan solusi dari NestLens."
-                : "Enter any operational, HSE, energy, or software bottleneck below to generate a structured realization plan."}
+                ? "Masukkan kebutuhan pengembangan web, AI, atau tantangan operasional perusahaan Anda untuk melihat estimasi tahapan dan dampaknya."
+                : "Enter any web engineering, AI automation, or operational challenge below to generate a structured realization blueprint."}
             </p>
           </div>
           <GenerativeUiCanvas lang={lang} />
         </div>
       </section>
 
-      <section id="solutions" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <div className="flex items-center gap-3 text-emerald-600">
-              <Factory className="h-6 w-6" />
-              <span className="text-xs font-bold uppercase tracking-wider">
-                {isId ? "Sektor Manufaktur" : "Manufacturing & Industrial"}
-              </span>
+      <section id="workflow" className="border-b border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="max-w-2xl">
+            <div className="text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
+              {isId ? "METODOLOGI KAMI" : "DELIVERY METHODOLOGY"}
             </div>
-            <h3 className="mt-3 text-2xl font-bold text-slate-900">
-              {isId ? "Produksi, HSE & Keberlanjutan Pabrik" : "Plant Production, HSE & Sustainability"}
-            </h3>
-            <ul className="mt-5 space-y-3 text-sm text-slate-600">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{isId ? "Prediksi downtime mesin & optimalisasi OEE berbasis AI" : "AI predictive maintenance & real-time OEE optimization"}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{isId ? "Deteksi kepatuhan APD & keselamatan kerja HSE otomatis" : "Computer vision HSE PPE compliance & hazard alerts"}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{isId ? "Pemantauan intensitas energi, karbon & pelaporan ESG/PROPER" : "Energy intensity monitoring & automated ESG/ISO 14001 reporting"}</span>
-              </li>
-            </ul>
+            <h2 className="mt-3 font-serif text-3xl font-normal text-[#071824] sm:text-4xl">
+              {isId
+                ? "Dari Strategi Hingga Produksi Nyata"
+                : "From Strategy to Production Realization"}
+            </h2>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <div className="flex items-center gap-3 text-slate-800">
-              <Building2 className="h-6 w-6 text-emerald-600" />
-              <span className="text-xs font-bold uppercase tracking-wider">
-                {isId ? "Korporasi & Perusahaan Umum" : "General Enterprises & B2B"}
-              </span>
-            </div>
-            <h3 className="mt-3 text-2xl font-bold text-slate-900">
-              {isId ? "Platform Web Modern, ERP & SaaS Kustom" : "Modern Web Platforms, ERP & Custom SaaS"}
-            </h3>
-            <ul className="mt-5 space-y-3 text-sm text-slate-600">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{isId ? "Pengembangan aplikasi web perusahaan berkecepatan tinggi" : "High-performance enterprise web applications & client portals"}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{isId ? "Asisten pengetahuan AI berbasis SOP & dokumen internal (RAG)" : "Private enterprise AI assistants grounded in company SOPs"}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{isId ? "Pengembangan produk SaaS B2B siap komersialisasi" : "End-to-end commercial B2B SaaS product engineering"}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      <section id="services" className="border-t border-slate-200 bg-white py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <h2 className="text-center text-3xl font-extrabold text-slate-900">
-            {isId ? "Empat Pilar Kapabilitas Utama" : "Four Core Delivery Pillars"}
-          </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
-                icon: BarChart3,
-                title: isId ? "Konsultasi Efisiensi Biaya" : "Cost-Saving Consultation",
-                desc: isId ? "Audit proses, studi kelayakan AI, dan strategi ROI terukur." : "Operational diagnostics, AI feasibility, and measurable ROI roadmaps.",
+                step: "01",
+                title: isId ? "Diagnosa & Analisis Kebutuhan" : "Discovery & System Audit",
+                desc: isId
+                  ? "Evaluasi kebutuhan web, AI, alur data, dan potensi efisiensi operasional perusahaan Anda secara menyeluruh."
+                  : "Comprehensive assessment of your web architecture, AI readiness, data pipelines, and operational bottlenecks.",
               },
               {
-                icon: ShieldCheck,
-                title: isId ? "Sistem AI & Computer Vision" : "Custom AI & Vision",
-                desc: isId ? "Otomasi inspeksi kualitas, HSE, dan analitik prediktif." : "Quality inspection, HSE safety monitoring, and predictive analytics.",
+                step: "02",
+                title: isId ? "Arsitektur Solusi & Roadmap ROI" : "Solution Architecture & ROI Blueprint",
+                desc: isId
+                  ? "Perancangan spesifikasi teknis, UI/UX modern, dan target penghematan biaya maupun waktu yang terukur."
+                  : "Detailed technical specification, modern UI/UX blueprint, and measurable cost and time-saving milestones.",
               },
               {
-                icon: Globe,
-                title: isId ? "Pengembangan Web Modern" : "Modern Web Engineering",
-                desc: isId ? "Portal operasional, dashboard BI, dan integrasi sistem cloud." : "Operational portals, BI dashboards, and cloud system integrations.",
+                step: "03",
+                title: isId ? "Pengembangan & Peluncuran Penuh" : "Full-Stack Build & Deployment",
+                desc: isId
+                  ? "Rekayasa aplikasi web, model AI, dan integrasi cloud hingga siap digunakan tim Anda dalam skala produksi."
+                  : "End-to-end engineering of web platforms, AI models, and cloud integrations through live production handover.",
               },
-              {
-                icon: Layers,
-                title: isId ? "Produk SaaS Kustom" : "Custom AI SaaS",
-                desc: isId ? "Perangkat lunak cloud terukur sesuai kebutuhan spesifik industri." : "Scalable cloud software tailored to specialized industry workflows.",
-              },
-            ].map((srv) => (
-              <div key={srv.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                <srv.icon className="h-7 w-7 text-emerald-600" />
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{srv.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{srv.desc}</p>
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="border border-slate-200 bg-white p-8"
+              >
+                <span className="inline-block border border-[#071824] px-3 py-1 font-mono text-xs font-bold text-[#071824]">
+                  PHASE {item.step}
+                </span>
+                <h3 className="mt-5 text-lg font-bold text-[#071824]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="consult" className="mx-auto max-w-3xl px-6 py-20">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-lg sm:p-10">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-            {isId ? "Mulai Diskusi Proyek" : "Initiate Consultation"}
+      <section id="solutions" className="border-b border-slate-200 bg-white py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 max-w-2xl">
+            <div className="text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
+              {isId ? "SEKTOR YANG KAMI LAYANI" : "INDUSTRIES WE SERVE"}
+            </div>
+            <h2 className="mt-3 font-serif text-3xl font-normal text-[#071824] sm:text-4xl">
+              {isId
+                ? "Dirancang untuk Korporasi & Industri"
+                : "Engineered for Enterprises & Industrial Plants"}
+            </h2>
           </div>
-          <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            {isId ? "Konsultasikan Tantangan Operasional Anda" : "Discuss Your Operational or AI Initiative"}
+
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="border border-slate-200 bg-white p-8">
+              <div className="flex items-center gap-3 text-[#071824]">
+                <Building2 className="h-5 w-5" />
+                <span className="text-xs font-bold uppercase tracking-[0.16em]">
+                  {isId ? "Korporasi & Bisnis Digital" : "General Enterprises & Digital Business"}
+                </span>
+              </div>
+              <h3 className="mt-4 text-2xl font-bold text-[#071824]">
+                {isId ? "Platform Web Modern, AI & SaaS Kustom" : "Modern Web Platforms, AI Assistants & Custom SaaS"}
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm text-slate-600">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#071824]" />
+                  <span>{isId ? "Pengembangan aplikasi web perusahaan & portal pelanggan B2B" : "Custom corporate web applications & B2B client portals"}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#071824]" />
+                  <span>{isId ? "Asisten AI privat berbasis SOP dan dokumen internal (RAG)" : "Private enterprise AI assistants grounded in company SOPs (RAG)"}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#071824]" />
+                  <span>{isId ? "Pengembangan produk SaaS B2B siap komersialisasi" : "End-to-end commercial B2B SaaS product engineering"}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="border border-slate-200 bg-white p-8">
+              <div className="flex items-center gap-3 text-[#071824]">
+                <Factory className="h-5 w-5" />
+                <span className="text-xs font-bold uppercase tracking-[0.16em]">
+                  {isId ? "Manufaktur & Operasional Pabrik" : "Manufacturing & Industrial Operations"}
+                </span>
+              </div>
+              <h3 className="mt-4 text-2xl font-bold text-[#071824]">
+                {isId ? "Optimalisasi Produksi, HSE & Keberlanjutan" : "Production Efficiency, HSE & ESG Automation"}
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm text-slate-600">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#071824]" />
+                  <span>{isId ? "Analitik prediktif downtime mesin & efisiensi OEE" : "Predictive maintenance analytics & real-time OEE dashboards"}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#071824]" />
+                  <span>{isId ? "Sistem deteksi kepatuhan APD & keselamatan HSE berbasis AI" : "Computer vision HSE PPE compliance & safety monitoring"}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#071824]" />
+                  <span>{isId ? "Pemantauan energi, utilitas & pelaporan ESG/ISO 14001" : "Energy intensity tracking & automated ESG/ISO 14001 reporting"}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about" className="border-b border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
+              {isId ? "TENTANG PT NESTLENS DIGITAL INTELIGENSI" : "ABOUT PT NESTLENS DIGITAL INTELIGENSI"}
+            </div>
+            <h2 className="mt-3 font-serif text-3xl font-normal text-[#071824] sm:text-4xl">
+              {isId
+                ? "Rekayasa Digital & AI Berbasis Pengalaman Eksekutif"
+                : "Executive Engineering Leadership Meets Modern Web & AI"}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {isId
+                ? "Berbasis di Cikarang, Bekasi, PT NestLens Digital Inteligensi menggabungkan lebih dari 24 tahun pengalaman kepemimpinan operasional multinasional dan teknologi informasi dengan arsitektur Web modern, AI, serta SaaS untuk menghadirkan sistem yang andal, terukur, dan berdampak langsung pada efisiensi bisnis."
+                : "Headquartered in Cikarang, Bekasi, PT NestLens Digital Inteligensi combines over 24 years of multinational engineering and IT leadership with modern full-stack Web, AI, and SaaS architecture—delivering production systems built for measurable business impact."}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+            <div className="border border-slate-200 bg-white p-6">
+              <div className="font-serif text-3xl text-[#071824]">24+ Yrs</div>
+              <div className="mt-1 text-xs font-semibold text-slate-500">
+                {isId ? "Kepemimpinan IT & Industri" : "Multinational IT & Engineering"}
+              </div>
+            </div>
+            <div className="border border-slate-200 bg-white p-6">
+              <div className="font-serif text-3xl text-[#071824]">Web + AI</div>
+              <div className="mt-1 text-xs font-semibold text-slate-500">
+                {isId ? "Fokus Utama Pengembangan" : "Core Engineering Focus"}
+              </div>
+            </div>
+            <div className="border border-slate-200 bg-white p-6">
+              <div className="font-serif text-3xl text-[#071824]">End-to-End</div>
+              <div className="mt-1 text-xs font-semibold text-slate-500">
+                {isId ? "Strategi hingga Produksi" : "Strategy to Production"}
+              </div>
+            </div>
+            <div className="border border-slate-200 bg-white p-6">
+              <div className="font-serif text-3xl text-[#071824]">15% - 35%</div>
+              <div className="mt-1 text-xs font-semibold text-slate-500">
+                {isId ? "Target Efisiensi Operasional" : "Target Operational Efficiency"}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="consult" className="mx-auto max-w-4xl px-6 py-20">
+        <div className="border border-slate-200 bg-white p-8 sm:p-12">
+          <div className="text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
+            {isId ? "HUBUNGI KAMI" : "BOOK A SESSION"}
+          </div>
+          <h2 className="mt-2 font-serif text-3xl font-normal text-[#071824]">
+            {isId ? "Jadwalkan Sesi Strategi Web & AI" : "Schedule a Web & AI Strategy Session"}
           </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            {isId
+              ? "Diskusikan kebutuhan pengembangan website, sistem AI, SaaS, atau efisiensi IT perusahaan Anda bersama tim kami."
+              : "Discuss your corporate web platform, AI implementation, SaaS product, or IT efficiency initiative with our team."}
+          </p>
 
           {submitted ? (
-            <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
+            <div className="mt-6 border border-[#071824] bg-slate-50 p-6 text-[#071824]">
               <div className="font-bold">
-                {isId ? "Terima kasih! Permintaan Anda telah kami terima." : "Thank you! Your consultation request has been logged."}
+                {isId ? "Terima kasih! Permintaan sesi Anda telah tercatat." : "Thank you! Your strategy session request has been logged."}
               </div>
-              <p className="mt-1 text-sm text-emerald-800">
+              <p className="mt-1 text-sm text-slate-600">
                 {isId
-                  ? "Tim eksekutif PT NestLens Digital Inteligensi akan segera menghubungi Anda."
-                  : "Our executive team at PT NestLens Digital Inteligensi will respond shortly."}
+                  ? "Tim PT NestLens Digital Inteligensi akan segera menghubungi Anda melalui email atau telepon."
+                  : "Our team at PT NestLens Digital Inteligensi will respond shortly via email or phone."}
               </p>
             </div>
           ) : (
-            <form onSubmit={handleConsultationSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleConsultationSubmit} className="mt-8 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   name="name"
                   required
                   placeholder={isId ? "Nama Lengkap & Jabatan" : "Full Name & Title"}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-[#071824] focus:border-[#071824] focus:outline-none"
                 />
                 <input
                   name="company"
                   required
                   placeholder={isId ? "Nama Perusahaan" : "Company Name"}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-[#071824] focus:border-[#071824] focus:outline-none"
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -507,15 +575,17 @@ export default function NestLensExecutiveHome() {
                   type="email"
                   required
                   placeholder={isId ? "Email Korporat" : "Corporate Email"}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-[#071824] focus:border-[#071824] focus:outline-none"
                 />
                 <select
                   name="sector"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-[#071824] focus:border-[#071824] focus:outline-none"
                 >
-                  <option value="Manufacturing">{isId ? "Manufaktur / Pabrik" : "Manufacturing / Plant"}</option>
-                  <option value="Enterprise">{isId ? "Perusahaan Umum / Jasa" : "General Enterprise"}</option>
-                  <option value="Custom SaaS">{isId ? "Pengembangan Web / SaaS" : "Custom Web / SaaS"}</option>
+                  <option value="Web Development">{isId ? "Pengembangan Web & Portal" : "Web Development & Portals"}</option>
+                  <option value="AI Development">{isId ? "Pengembangan AI & Agen Cerdas" : "AI Development & Agents"}</option>
+                  <option value="Custom SaaS">{isId ? "Produk SaaS Kustom" : "Custom SaaS Engineering"}</option>
+                  <option value="General IT">{isId ? "General IT & Infrastruktur" : "General IT & Infrastructure"}</option>
+                  <option value="Manufacturing">{isId ? "Manufaktur, HSE & ESG" : "Manufacturing, HSE & Sustainability"}</option>
                 </select>
               </div>
               <textarea
@@ -524,32 +594,52 @@ export default function NestLensExecutiveHome() {
                 required
                 placeholder={
                   isId
-                    ? "Jelaskan singkat masalah operasional, HSE, energi, atau sistem yang ingin Anda tingkatkan..."
-                    : "Briefly describe the operational, HSE, energy, or software bottleneck you want to solve..."
+                    ? "Jelaskan singkat kebutuhan proyek web, AI, SaaS, atau tantangan operasional perusahaan Anda..."
+                    : "Briefly describe your web, AI, SaaS project goals or operational challenges..."
                 }
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                className="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-[#071824] focus:border-[#071824] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white hover:bg-slate-800 transition"
+                className="inline-flex w-full items-center justify-center gap-2 bg-[#071824] px-6 py-4 text-xs font-bold tracking-wider text-white uppercase hover:bg-[#0e293d] transition"
               >
-                <Zap className="h-4 w-4 text-emerald-400" />
-                {isId ? "Kirim Permintaan Konsultasi" : "Submit Consultation Request"}
+                <Zap className="h-4 w-4" />
+                {isId ? "Kirim Permintaan Sesi Strategi" : "Submit Strategy Session Request"}
               </button>
             </form>
           )}
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white py-10 text-center text-xs text-slate-500">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="font-bold text-slate-800">
-            PT NestLens Digital Inteligensi - <span className="text-emerald-600">nestlens.co.id</span>
+      <footer className="border-t border-slate-200 bg-white py-12 text-xs text-slate-600">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
+          <div>
+            <div className="text-sm font-bold text-[#071824]">
+              PT NestLens Digital Inteligensi
+            </div>
+            <div className="mt-2 flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5 text-[#071824]" />
+              <span>Jl. Citanduy Timur 1A, Cikarang, Bekasi 17530, Indonesia</span>
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-5">
+              <span className="inline-flex items-center gap-1.5">
+                <Mail className="h-3.5 w-3.5 text-[#071824]" />
+                nestlensdigitalinteligensi@nestlens.co.id
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Phone className="h-3.5 w-3.5 text-[#071824]" />
+                (021) 2908-6128
+              </span>
+            </div>
           </div>
-          <div className="mt-1">
-            {isId
-              ? "Konsultasi Efisiensi Biaya, Sistem AI, Pengembangan Web Modern & SaaS Kustom"
-              : "Cost-Saving Consultation, Enterprise AI, Modern Web Engineering & Custom SaaS"}
+
+          <div className="text-left md:text-right">
+            <div className="font-semibold text-[#071824]">nestlens.co.id</div>
+            <div className="mt-1 text-slate-500">
+              {isId
+                ? "Web Development, Applied AI, SaaS & Solusi IT Korporat"
+                : "Web Development, Applied AI, Custom SaaS & Enterprise IT"}
+            </div>
           </div>
         </div>
       </footer>
