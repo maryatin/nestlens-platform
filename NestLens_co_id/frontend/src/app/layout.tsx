@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -6,7 +6,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "600"] });
 
 export const metadata: Metadata = {
-  verification: { google: '([^' },
+  verification: { google: '' },
   metadataBase: new URL("https://nestlens.co.id"),
   title: "PT NestLens Digital Inteligensi (nestlens.co.id) | Enterprise AI, Web Engineering & Cost-Saving Consultation",
   description:
@@ -33,3 +33,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
